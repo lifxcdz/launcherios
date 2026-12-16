@@ -25,7 +25,20 @@ jobs:
           gradle-version: 8.7
 
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        run: |
+          set +e
+          gradle assembleDebug --console=plain --stacktrace > build.log 2>&1
+          code=$?
+          echo "================ RINGKASAN ERROR ================"
+          grep -nE "^e: |error:|AAPT|What went wrong|Execution failed|not found|Unresolved" -A4 build.log | head -80
+          exit $code
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
