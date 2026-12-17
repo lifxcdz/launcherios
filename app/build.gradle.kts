@@ -4,12 +4,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.launcherios"
+    namespace = "com.example.exambrowser"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.launcherios"
-        minSdk = 26
+        applicationId = "com.example.exambrowser"
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -25,20 +25,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
     kotlinOptions {
         jvmTarget = "17"
     }
-
-    buildFeatures {
-        viewBinding = true
-    }
-}
-
-dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
-    implementation("androidx.viewpager2:viewpager2:1.1.0")
-    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
 }
